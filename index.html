@@ -1,3 +1,200 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Patient Vision</title><style>body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; color: #2b2b2b; line-height: 1.6; } h1 { color: #1f8f8b; } h2 { color: #24414a; margin-top: 1.5em; } a { color: #1f6f7a; }</style></head>
-<body><h1>Patient Vision</h1><p>Show patients what they see: live vision simulations, step-by-step eye explainers, lens demonstrations, Amsler grid tracking and clinic calculators, for iPhone, iPad and Mac.</p>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Vision: Eye Explainer for Optometrists</title>
+<meta name="description" content="Show patients what they see. Live vision simulations, 27 step-by-step eye explainers, lens demonstrations, Amsler grid tracking and clinic calculators for iPhone, iPad, Mac and Apple Vision Pro. Built by an optometrist.">
+<meta property="og:title" content="Patient Vision: Eye Explainer">
+<meta property="og:description" content="Show patients what they see. Built by an optometrist for the consulting room.">
+<meta property="og:image" content="https://qngo9871-cmyk.github.io/patientvision-legal/img/iphone_01.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+:root { --bg:#081a20; --bg2:#0d252d; --card:#12313a; --text:#eef6f6; --dim:#a9c4c6; --accent:#3ec6c2; --warm:#ffb84d; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+a { color:var(--accent); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+header.hero { background:radial-gradient(circle at 70% 20%, #11424a 0%, var(--bg) 60%); padding:56px 0 40px; }
+.hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--dim); }
+.brand img { width:44px; height:44px; border-radius:11px; }
+h1 { font-size:clamp(34px,5vw,56px); line-height:1.08; margin:18px 0 14px; }
+h1 span { color:var(--accent); }
+.lead { font-size:19px; color:var(--dim); max-width:560px; }
+.cta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:26px; }
+.btn { display:inline-flex; align-items:center; gap:10px; background:#000; color:#fff; text-decoration:none; padding:12px 20px; border-radius:12px; font-weight:600; border:1px solid #333; }
+.btn small { display:block; font-size:11px; font-weight:400; opacity:.8; line-height:1; }
+.btn .big { font-size:18px; line-height:1.1; }
+.note { color:var(--warm); font-size:14px; }
+.hero-shot img { width:100%; max-width:380px; display:block; margin:0 auto; border-radius:28px; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.badge { background:var(--card); color:var(--dim); padding:5px 12px; border-radius:999px; font-size:13px; }
+section { padding:64px 0; }
+section.alt { background:var(--bg2); }
+h2 { font-size:clamp(26px,3.5vw,38px); margin:0 0 10px; }
+.sub { color:var(--dim); font-size:17px; max-width:760px; margin:0 0 30px; }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.split.rev .media { order:-1; }
+.media img { width:100%; border-radius:22px; box-shadow:0 20px 40px rgba(0,0,0,.4); }
+.phones { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+ul.ticks { list-style:none; padding:0; margin:0; }
+ul.ticks li { padding:7px 0 7px 30px; position:relative; }
+ul.ticks li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:800; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.card { background:var(--card); border-radius:16px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:18px; }
+.card p { margin:0; color:var(--dim); font-size:15px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { background:var(--card); border:1px solid #1f4a54; padding:7px 13px; border-radius:999px; font-size:14px; }
+.gallery { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.gallery img { width:100%; border-radius:14px; cursor:zoom-in; transition:transform .15s; }
+.gallery img:hover { transform:scale(1.03); }
+.ipads { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+.ipads img { width:100%; border-radius:12px; }
+.price { text-align:center; }
+.price .box { display:inline-block; background:var(--card); border-radius:22px; padding:30px 40px; margin-top:10px; }
+.price .amount { font-size:44px; font-weight:800; color:var(--accent); }
+.faq details { background:var(--card); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--dim); margin:10px 0 0; }
+footer { padding:34px 0; color:var(--dim); font-size:14px; border-top:1px solid #163840; }
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+.lightbox img { max-height:92vh; max-width:94vw; border-radius:18px; }
+@media (max-width:860px) {
+  .hero-grid, .split { grid-template-columns:1fr; }
+  .split.rev .media { order:0; }
+  .grid3 { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .ipads { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand"><img src="img/icon.png" alt="">Patient Vision</div>
+      <h1>Show patients <span>what they see.</span></h1>
+      <p class="lead">Live vision simulations, step-by-step eye explainers, lens demonstrations, Amsler grid tracking and clinic calculators. Built by an optometrist for the consulting room, so patients see their diagnosis instead of just hearing it.</p>
+      <div class="cta">
+        <a class="btn" href="https://apps.apple.com/app/id6840743685"><span>&#63743;</span><span><small>Download on the</small><span class="big">App Store</span></span></a>
+        <span class="note">7 days free, then one purchase. No subscription.</span>
+      </div>
+      <div class="badges"><span class="badge">iPhone</span><span class="badge">iPad</span><span class="badge">Mac</span><span class="badge">Apple Vision Pro</span><span class="badge">English &amp; Español</span><span class="badge">No account, no tracking</span></div>
+    </div>
+    <div class="hero-shot"><img src="img/iphone_01.jpg" alt="Cataract simulation split view: normal on the left, cataract on the right"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>See what your patient sees</h2>
+      <p class="sub">Point the camera at the room, a photo or the built-in reading card and pick a condition. Drag from early to advanced, and tap Compare to split the view into normal and affected.</p>
+      <ul class="ticks">
+        <li>15 live simulations, from cataract and macular degeneration to glaucoma, keratoconus and migraine aura</li>
+        <li>Myopia and hyperopia shown in dioptres, astigmatism with an axis control, presbyopia by age and reading add</li>
+        <li>Freeze the picture, share a still with the family, or switch to the Amsler grid to show how macular disease bends lines</li>
+      </ul>
+    </div>
+    <div class="media phones"><img src="img/iphone_01.jpg" alt="Cataract simulation"><img src="img/iphone_07.jpg" alt="Glaucoma: how each stage affects sight"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap split rev">
+    <div>
+      <h2>Explain what is happening inside the eye</h2>
+      <p class="sub">27 step-by-step explainers with clear diagrams. Many have a slider that animates the change, and most finish with pictures of how each stage affects sight.</p>
+      <div class="chips">
+        <span class="chip">Astigmatism</span><span class="chip">Presbyopia</span><span class="chip">Cataract</span><span class="chip">Cloudy after cataract surgery (PCO)</span><span class="chip">Glaucoma</span><span class="chip">High eye pressure</span><span class="chip">Macular degeneration, dry &amp; wet</span><span class="chip">Diabetic retinopathy</span><span class="chip">Dry eye</span><span class="chip">Conjunctivitis</span><span class="chip">Floaters &amp; PVD</span><span class="chip">Retinal tear &amp; detachment</span><span class="chip">Myopia in children</span><span class="chip">Keratoconus</span><span class="chip">Contact lens safety</span><span class="chip">Blepharitis</span><span class="chip">Stye &amp; chalazion</span><span class="chip">Pinguecula</span><span class="chip">Pterygium</span><span class="chip">Scratched cornea</span><span class="chip">Iritis</span><span class="chip">Thyroid eye disease</span><span class="chip">Blood pressure &amp; vessel occlusions</span><span class="chip">Lazy eye &amp; eye turn</span><span class="chip">Charles Bonnet syndrome</span><span class="chip">Digital eye strain</span><span class="chip">Vision for driving</span>
+      </div>
+    </div>
+    <div class="media phones"><img src="img/iphone_03.jpg" alt="Glaucoma explainer: optic disc and field"><img src="img/iphone_04.jpg" alt="Wet macular degeneration cross-section"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Demonstrate lenses, and why they cost what they do</h2>
+      <p class="sub">Put two lens designs side by side over the live camera.</p>
+      <ul class="ticks">
+        <li><strong>Bifocal vs progressive</strong>: the bifocal line and image jump against a smooth progressive</li>
+        <li><strong>Standard vs premium progressive</strong>: corridor and reading-zone width with a zone map, so patients see the difference they are paying for</li>
+        <li><strong>Light-reactive lenses</strong>: indoors, cloud, sun and in the car, in grey, brown or green</li>
+        <li><strong>Polarised</strong>: drag the divider to take reflected glare off water and roads</li>
+      </ul>
+    </div>
+    <div class="media phones"><img src="img/iphone_02.jpg" alt="Standard vs premium progressive corridors"><img src="img/iphone_08.jpg" alt="Polarised lens comparison"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Clinic tools</h2>
+    <p class="sub">The everyday calculations and checks, in the same app.</p>
+    <div class="grid3">
+      <div class="card"><h3>Amsler grid, tracked over time</h3><p>Test each eye at the correct viewing distance. Patients trace any distortion; results are saved by patient and compared with any earlier test, side by side or overlaid, with the marked area measured in squares. Retest reminders at 1, 3 or 6 months.</p></div>
+      <div class="card"><h3>Vertex and contact lens conversion</h3><p>Back vertex distance meridian by meridian, and spectacle to contact lens power with the spherical equivalent and the nearest common soft toric.</p></div>
+      <div class="card"><h3>PD measurement</h3><p>Distance, monocular and near PD from the Face ID camera, with a consistency check. Approximate: confirm with a pupillometer for progressives.</p></div>
+    </div>
+    <div class="phones" style="max-width:720px;margin:30px auto 0"><img src="img/iphone_06.jpg" alt="Amsler grid result compared over 6 months" style="width:100%;border-radius:22px"><img src="img/iphone_09.jpg" alt="Glasses to contacts calculator" style="width:100%;border-radius:22px"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>All the screens</h2>
+    <p class="sub">Tap any screenshot to enlarge.</p>
+    <div class="gallery" id="gallery">
+      <img src="img/iphone_01.jpg" alt="See what your patient sees"><img src="img/iphone_02.jpg" alt="Standard vs premium progressives"><img src="img/iphone_03.jpg" alt="Explain glaucoma"><img src="img/iphone_04.jpg" alt="Wet AMD"><img src="img/iphone_05.jpg" alt="Search"><img src="img/iphone_06.jpg" alt="Amsler compare"><img src="img/iphone_07.jpg" alt="Stages of sight loss"><img src="img/iphone_08.jpg" alt="Polarised"><img src="img/iphone_09.jpg" alt="Calculators"><img src="img/iphone_10.jpg" alt="Myopia control">
+    </div>
+    <div class="ipads"><img src="img/ipad_01.jpg" alt="iPad: cataract simulation"><img src="img/ipad_02.jpg" alt="iPad: progressive corridors"><img src="img/ipad_03.jpg" alt="iPad: glaucoma explainer"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap grid3">
+    <div class="card"><h3>Made for practice</h3><p>Search finds any condition, lens or tool by everyday words such as "pink eye", "lazy eye" or "AMD". Big diagrams on iPad, portrait or landscape.</p></div>
+    <div class="card"><h3>Every device</h3><p>iPhone, iPad, Mac and Apple Vision Pro from one purchase. English and Spanish, switchable in the app.</p></div>
+    <div class="card"><h3>Private by design</h3><p>No account, no analytics, no ads. Camera images are processed on the device and never recorded. Amsler results stay on your device.</p></div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <h2>Try everything free for 7 days</h2>
+    <p class="sub" style="margin:0 auto">Every simulation, explainer, lens demo and tool is unlocked during the trial.</p>
+    <div class="box">
+      <div class="amount">US$24.99</div>
+      <div>one purchase after the trial · no subscription</div>
+      <div class="cta" style="justify-content:center"><a class="btn" href="https://apps.apple.com/app/id6840743685"><span>&#63743;</span><span><small>Download on the</small><span class="big">App Store</span></span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions</h2>
+    <details><summary>Who is it for?</summary><p>Optometrists, opticians, ophthalmologists, orthoptists and their teams, for explaining conditions and lens options to patients in the consulting room or at dispensing.</p></details>
+    <details><summary>Does it work without the camera?</summary><p>Yes. Every simulation also works on a photo, the built-in reading card or the Amsler grid. On Mac and Apple Vision Pro, where the camera may not be available to the app, these are used instead.</p></details>
+    <details><summary>Is it a diagnostic device?</summary><p>No. Simulations and diagrams are illustrations to help explanation, not a diagnosis. Calculations and PD readings should be checked by a qualified professional.</p></details>
+    <details><summary>Is there a subscription?</summary><p>No. After the 7-day trial, one purchase unlocks the full version for good, on all your devices with the same Apple ID.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Patient Vision by Quyen Ngo · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:qngo@icloud.com">qngo@icloud.com</a></div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+const lb = document.getElementById('lb');
+document.querySelectorAll('.gallery img, .ipads img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.style.display = 'flex'; }));
+lb.addEventListener('click', () => lb.style.display = 'none');
+</script>
+</body>
+</html>
